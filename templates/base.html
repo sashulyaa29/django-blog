@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <!-- Bootstrap 5 — готовые стили для сетки, кнопок, форм и компонентов -->
+    <link href="{% static 'css/libs/Bootstrap 5/css/bootstrap.min.css' %}" rel="stylesheet">
+    <!-- Google Fonts — шрифт Playfair Display для заголовков -->
+    <link href="{% static 'fonts/css.css' %}" rel="stylesheet">
+    <!-- Пользовательские стили проекта (оформление блога) -->
+    <link href="{% static 'css/blog.css' %}" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Простая адаптивная шапка -->
+    <header class="blog-header py-3">
+      <nav class="navbar navbar-light bg-light">
+        <div class="container-fluid d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between">
+
+          <!-- Логотип -->
+          <a class="navbar-brand blog-header-logo mb-2 mb-md-0" href="/">Django Блог</a>
+
+          <!-- Форма поиска -->
+          <form class="d-flex me-auto mt-2 mt-md-0 mb-3 mb-md-0" action="{% url 'search' %}" method="GET">
+            <input class="form-control form-control-sm me-2"
+                   type="search"
+                   name="q"
+                   value="{{ query }}" 
+                   placeholder="Поиск по блогу"
+                   aria-label="Search"
+                   required>
+            <button class="btn btn-sm btn-secondary" type="submit">Поиск</button>
+          </form>
+
+          <!-- Кнопки Войти / Регистрация / Выйти -->
+          <ul class="navbar-nav mb-md-0 d-flex flex-column flex-md-row">
+            {% if not user.is_authenticated %}
+              <li class="nav-item">
+                <a class="btn btn-sm btn-warning text-white mb-2 mb-md-0 me-md-2" href="{% url 'login' %}">Войти</a>
+              </li>
+              <li class="nav-item">
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'register' %}">Регистрация</a>
+              </li>
+            {% else %}
+              <li class="nav-item d-flex align-items-center">
+                <span class="navbar-text me-2 mb-2 mb-md-0">
+                  Вы вошли как <strong class="text-warning">"{{ user.username }}"</strong>
+                </span>
+                <a class="btn btn-danger btn-sm" href="{% url 'logout' %}">Выйти</a>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+      </nav>
+    </header>
+      
+    <!-- Здесь будет основной контент -->
+    {% block content %}
+    {% endblock %}
+  </div>
+
+  <!-- Подвал -->
+  <footer class="blog-footer">
+    <p>
+      Django блог, создан с ❤️ автором
+      <a href="">Александр</a>
+    </p>
+  </footer>
+
+  <!-- Bootstrap 5 — готовые стили для сетки, кнопок, форм и компонентов -->
+  <script src="{% static 'css/libs/Bootstrap 5/js/bootstrap.min.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}404 — Страница не найдена{% endblock %}
+
+{% block content %}
+	<!-- Контент 404 -->
+	<main class="d-flex align-items-center justify-content-center">
+	    <div class="text-center p-4">
+	        <h1 class="display-1 fw-bold text-warning">404</h1>
+	        <h2 class="mb-3">Страница не найдена</h2>
+	        <p class="text-muted mb-4">
+	            Возможно, страница была удалена,  
+	            переименована или вы просто ошиблись адресом.
+	        </p>
+	        <a href="/" class="btn btn-warning text-white px-4 py-2">
+	            Вернуться на главную
+	        </a>
+	    </div>
+	</main>
+{% endblock %}

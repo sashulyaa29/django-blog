@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Категория: {{ category }} — Django Блог{% endblock %}
+
+{% block content %}
+  <!-- Навигация с горизонтальным скроллом -->
+  <div class="nav-scroller py-1 mb-3 border-bottom">
+    <nav class="nav nav-underline justify-content-between">
+      <!-- <a class="nav-item nav-link link-body-emphasis active" href="#">Мир</a> -->
+      {% for category in categories %}
+        <a class="nav-item nav-link link-body-emphasis" href="{% url 'posts_by_category' category.id %}">{{ category }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+
+  <!-- Карточки постов -->
+  <h3 class="text-warning mt-4" style="letter-spacing: 2px;">📂 Категория: {{ category }}</h3>
+
+	<div class="row mb-2">
+		{% if posts %}
+	    {% for post in posts %}
+		    <div class="col-md-6">
+		      <div class="card border-0">
+		        <div class="card-body">
+		          <h3><a href="{% url 'detail' post.slug %}" class="text-dark">{{ post.title }}</a></h3>
+		          <!-- 11 ноября -->
+		          <small class="mb-1 text-muted">{{ post.created_at|timesince }} назад | {{ post.author }}</small>
+		          <p class="card-text">
+		            {{ post.short_description|truncatewords:15 }}
+		          </p>
+		        </div>
+		      </div>
+		    </div>
+	    {% endfor %}
+  	{% else %}
+  		<p>Посты не найдены.</p>
+  	{% endif %}
+	</div>
+{% endblock %}
